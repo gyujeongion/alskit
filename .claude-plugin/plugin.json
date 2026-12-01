@@ -1,0 +1,10 @@
+{
+  "name": "alskit",
+  "version": "0.1.0",
+  "description": "Ableton Live skills: build a set from stems (tempo, first downbeat, silence cleanup), prepare stem export, tidy a set for mixing, put a converted voice back in place, relink missing samples, and pick the right tool to control an open Live set.",
+  "author": { "name": "gyujeongion", "url": "https://github.com/gyujeongion" },
+  "homepage": "https://github.com/gyujeongion/alskit",
+  "repository": "https://github.com/gyujeongion/alskit",
+  "license": "MIT",
+  "keywords": ["ableton", "ableton-live", "stems", "mixing", "music-production"]
+}

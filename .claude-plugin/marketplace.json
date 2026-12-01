@@ -1,0 +1,14 @@
+{
+  "name": "alskit",
+  "owner": {
+    "name": "gyujeongion"
+  },
+  "description": "Claude Code skills and a CLI for Ableton Live sets.",
+  "plugins": [
+    {
+      "name": "alskit",
+      "source": "./",
+      "description": "Ableton Live skills: stems to a set, stem-export prep, mix prep, voice conversion in place, missing-sample relink, open-set control routing."
+    }
+  ]
+}

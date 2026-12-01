@@ -1,0 +1,101 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--bg:#0f1117;--card:#171a23;--line:#262b38;--ink:#e9ecf3;--mute:#8a93a8;--dim:#555d70;
+--acc:#ffb547;--kick:#ff6b6b;--bass:#4dd4ac;--vox:#7aa7ff;--inst:#c792ea;--fx:#8a93a8;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,"Inter","Segoe UI",Helvetica,Arial,sans-serif;width:1600px;padding:56px 64px 48px}
+h1{font-size:46px;font-weight:750;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--acc)}
+.sub{color:var(--mute);font-size:20px;margin-top:10px}
+.flow{display:flex;align-items:stretch;gap:0;margin-top:34px}
+.step{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.step .n{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);font-weight:700}
+.step .t{font-size:19px;margin-top:6px;line-height:1.35}
+.step .t code{font-family:"SF Mono",Menlo,monospace;font-size:16px;color:var(--acc)}
+.say{border-color:#3a3220;background:#1d1a12}
+.say .t{font-size:21px}
+.arrow{width:46px;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:26px}
+.hero{display:grid;grid-template-columns:1fr 70px 1fr;margin-top:30px;align-items:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+.panel h3{font-size:14px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:12px;display:flex;justify-content:space-between}
+.panel h3 span{color:var(--dim);font-weight:500;letter-spacing:0;text-transform:none;font-size:14px}
+.trk{display:flex;align-items:center;gap:10px;height:34px;border-radius:7px;padding:0 10px;margin:4px 0;font-size:17px;background:#1d212c}
+.trk i{width:6px;height:22px;border-radius:3px;display:block;flex:none}
+.trk .tag{margin-left:auto;font-size:13px;color:var(--mute)}
+.ind{margin-left:26px}
+.dead{opacity:.38;text-decoration:line-through}
+.grp{background:#222737;font-weight:650}
+.pair{border:2px solid var(--acc);border-radius:10px;padding:2px 4px;margin:6px -6px;position:relative}
+.pair:after{content:"kick + bass, side by side";position:absolute;right:10px;top:-11px;background:var(--card);color:var(--acc);font-size:13px;padding:0 6px;font-weight:650}
+.big{font-size:40px;color:var(--acc);text-align:center}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column}
+.job h4{font-size:19px;font-weight:700}
+.job .hand{margin-top:12px;color:var(--mute);font-size:15px;line-height:1.55}
+.job .hand b{display:block;color:var(--dim);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.job .hand li{list-style:none;padding-left:16px;position:relative}
+.job .hand li:before{content:"";position:absolute;left:2px;top:10px;width:7px;height:2px;background:var(--dim)}
+.job .now{margin-top:auto;padding-top:14px}
+.job .now b{display:block;color:var(--acc);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.quote{background:#1d1a12;border:1px solid #3a3220;border-radius:10px;padding:10px 12px;font-size:16px;line-height:1.4}
+.foot{display:flex;gap:28px;margin-top:28px;color:var(--mute);font-size:16px}
+.foot span:before{content:"\2713";color:var(--bass);margin-right:8px;font-weight:700}
+</style></head><body>
+
+<h1>Tell Claude what you need. <em>Get a clean Live set back.</em></h1>
+<p class="sub">alskit edits your saved Ableton Live set the way you would by hand, in seconds, and always writes a new file.</p>
+
+<div class="flow">
+  <div class="step say"><div class="n">You say</div><div class="t">"I'm about to mix. Tidy up Night Drive.als"</div></div>
+  <div class="arrow">&rarr;</div>
+  <div class="step"><div class="n">Claude picks the skill</div><div class="t"><code>mix-prep</code>, checks the plan, asks only what it can't tell</div></div>
+  <div class="arrow">&rarr;</div>
+  <div class="step"><div class="n">alskit edits the file</div><div class="t">writes <code>Night Drive mix.als</code>, original untouched</div></div>
+  <div class="arrow">&rarr;</div>
+  <div class="step"><div class="n">You open it in Live</div><div class="t">and start mixing</div></div>
+</div>
+
+<div class="hero">
+  <div class="panel">
+    <h3>Before <span>Night Drive.als</span></h3>
+    <div class="trk grp"><i style="background:var(--dim)"></i>Drop <span class="tag">folder group, -3 dB</span></div>
+    <div class="trk ind"><i style="background:var(--inst)"></i>Pad wide</div>
+    <div class="trk ind"><i style="background:var(--kick)"></i>Kick 909</div>
+    <div class="trk"><i style="background:var(--fx)"></i>Riser 8bar</div>
+    <div class="trk dead"><i style="background:var(--dim)"></i>old take <span class="tag">switched off</span></div>
+    <div class="trk"><i style="background:var(--bass)"></i>Sub Bass</div>
+    <div class="trk dead"><i style="background:var(--dim)"></i>Audio 7 <span class="tag">empty</span></div>
+    <div class="trk"><i style="background:var(--vox)"></i>Lead Vox</div>
+  </div>
+  <div class="big">&rarr;</div>
+  <div class="panel">
+    <h3>After <span>Night Drive mix.als</span></h3>
+    <div class="trk"><i style="background:var(--vox)"></i>Lead Vox <span class="tag">vocals on top</span></div>
+    <div class="pair">
+      <div class="trk"><i style="background:var(--kick)"></i>kick <span class="tag">renamed, group gain kept</span></div>
+      <div class="trk"><i style="background:var(--bass)"></i>Sub Bass</div>
+    </div>
+    <div class="trk"><i style="background:var(--inst)"></i>Pad wide <span class="tag">group gain kept</span></div>
+    <div class="trk"><i style="background:var(--fx)"></i>Riser 8bar <span class="tag">fx at the bottom</span></div>
+    <div class="trk" style="background:none;color:var(--dim);font-size:15px">2 dead tracks removed &middot; folder group dissolved</div>
+  </div>
+</div>
+
+<div class="grid">
+  <div class="job"><h4>Stems &rarr; a ready set</h4>
+    <ul class="hand"><b>By hand</b><li>drag every stem in</li><li>work out the BPM</li><li>nudge clips onto the first downbeat</li><li>cut the silence, track by track</li><li>slice every kick and snare hit</li></ul>
+    <div class="now"><b>With alskit</b><div class="quote">"Build a Live set from these stems"</div></div></div>
+  <div class="job"><h4>Stems for the mix engineer</h4>
+    <ul class="hand"><b>By hand</b><li>ungroup, group by group</li><li>copy group effects onto every track</li><li>redo the gain maths</li><li>strip the vocal inserts</li><li>set the export range</li></ul>
+    <div class="now"><b>With alskit</b><div class="quote">"Prepare stems for the mix engineer"</div></div></div>
+  <div class="job"><h4>Ready to mix</h4>
+    <ul class="hand"><b>By hand</b><li>find the dead tracks</li><li>dissolve folder groups</li><li>drag kick and bass together</li><li>rename the kicks</li></ul>
+    <div class="now"><b>With alskit</b><div class="quote">"I'm about to mix, tidy this up"</div></div></div>
+  <div class="job"><h4>Missing Media Files</h4>
+    <ul class="hand"><b>By hand</b><li>search each sample in Finder</li><li>point Live at it, one by one</li><li>hope the next move doesn't break it</li></ul>
+    <div class="now"><b>With alskit</b><div class="quote">"Live says 12 files are missing"</div></div></div>
+</div>
+
+<div class="foot"><span>Original set kept: new file, or a backup first</span><span>Plan first, then a new .als</span><span>Live 11 and 12 sets</span><span>Works with Claude Code or as a plain CLI</span></div>
+</body></html>

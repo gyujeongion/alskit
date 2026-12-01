@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Runs alskit straight from this checkout (used by the Claude Code plugin).
+# stem-export, mix, relink, doctor need only python3. `stems` and `voice` read
+# audio: if numpy/soundfile/librosa are missing and uv is installed, uv supplies them.
+set -euo pipefail
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
+PY="$(command -v python3 || command -v python)"
+case " $* " in *" --lead "*|*" --dereverb "*) SEP=1 ;; *) SEP=0 ;; esac
+if [ "${1:-}" = "voice" ] && [ "$SEP" = 1 ] && ! "$PY" -c "import audio_separator, soundfile" 2>/dev/null; then
+  if command -v uv >/dev/null 2>&1; then
+    exec uv run --quiet --no-project --python 3.12 --with numpy --with soundfile --with librosa \
+      --with "audio-separator[cpu]" --with audioread python -m alskit "$@"
+  fi
+  echo "alskit voice --lead/--dereverb needs python-audio-separator: pip install 'alskit[separate]' (or install uv)" >&2
+  exit 1
+fi
+if { [ "${1:-}" = "stems" ] || [ "${1:-}" = "voice" ]; } && ! "$PY" -c "import numpy, soundfile, librosa" 2>/dev/null; then
+  if command -v uv >/dev/null 2>&1; then
+    exec uv run --quiet --no-project --with numpy --with soundfile --with librosa python -m alskit "$@"
+  fi
+  echo "alskit ${1} needs numpy, soundfile and librosa: pip install numpy soundfile librosa (or install uv)" >&2
+  exit 1
+fi
+exec "$PY" -m alskit "$@"
